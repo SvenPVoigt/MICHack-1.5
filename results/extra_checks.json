@@ -1,0 +1,442 @@
+{
+ "evaluated_on": "real data; held-out PL pixels at PL (diffraction-limited) resolution through the PSF forward model; no ground truth at AFM resolution",
+ "note": "linear models only (OLS / RidgeCV as in main.py); the MLP ensemble was not re-trained here",
+ "A_gain_vs_spread": {
+  "primary_minus_linear_topography": {
+   "pooled_delta_R2": 0.053904698806051754,
+   "per_fold_delta_R2": [
+    0.42496197902978117,
+    0.04385420749847291,
+    0.01103467026574756,
+    0.030588472781381104,
+    -0.010561272029146584
+   ],
+   "per_fold_mean": 0.09997561150924723,
+   "per_fold_sd": 0.18283135653849994,
+   "folds_won": 4,
+   "block_bootstrap_95ci": [
+    -0.0011427899974533321,
+    0.10658976399215643
+   ],
+   "block_bootstrap_frac_positive": 0.97275,
+   "n_blocks": 50
+  },
+  "primary_minus_ridge_topography": {
+   "pooled_delta_R2": 0.031047126764545685,
+   "per_fold_delta_R2": [
+    0.024636424612280328,
+    -0.0325690838689876,
+    0.010682644803493901,
+    0.0914937236252149,
+    0.12374659694589529
+   ],
+   "per_fold_mean": 0.043598061223579364,
+   "per_fold_sd": 0.06317076964063667,
+   "folds_won": 4,
+   "block_bootstrap_95ci": [
+    0.012504965355624008,
+    0.053970178217775056
+   ],
+   "block_bootstrap_frac_positive": 0.999,
+   "n_blocks": 50
+  },
+  "method": "paired differences of held-out R2; bootstrap resamples 2 x 2 um spatial blocks of PL pixels (4000 draws)"
+ },
+ "B_registration_sensitivity": {
+  "fitted_registration": {
+   "linear_topography": 0.4669921191712225,
+   "ridge_topography_group": 0.48984969215687835,
+   "registration_objective_R2": 0.6137023251046153,
+   "n_pl_pixels": 668
+  },
+  "shifts": [
+   {
+    "dx_um": 0.156,
+    "dy_um": 0,
+    "linear_topography": 0.4184863096537944,
+    "ridge_topography_group": 0.43224795515644154,
+    "registration_objective_R2": 0.5939817836324814,
+    "n_pl_pixels": 666
+   },
+   {
+    "dx_um": -0.156,
+    "dy_um": 0,
+    "linear_topography": 0.47117855717689217,
+    "ridge_topography_group": 0.4902571845795578,
+    "registration_objective_R2": 0.5956745300078822,
+    "n_pl_pixels": 666
+   },
+   {
+    "dx_um": 0,
+    "dy_um": 0.156,
+    "linear_topography": 0.44613953373200743,
+    "ridge_topography_group": 0.490523119877732,
+    "registration_objective_R2": 0.5945479212857163,
+    "n_pl_pixels": 665
+   },
+   {
+    "dx_um": 0,
+    "dy_um": -0.156,
+    "linear_topography": 0.45655826978548,
+    "ridge_topography_group": 0.4634287899085938,
+    "registration_objective_R2": 0.5965938761689722,
+    "n_pl_pixels": 662
+   },
+   {
+    "dx_um": 0.312,
+    "dy_um": 0,
+    "linear_topography": 0.328068302244768,
+    "ridge_topography_group": 0.32740875187787255,
+    "registration_objective_R2": 0.542245800520506,
+    "n_pl_pixels": 665
+   },
+   {
+    "dx_um": -0.312,
+    "dy_um": 0,
+    "linear_topography": 0.4414061761440591,
+    "ridge_topography_group": 0.46664980644326015,
+    "registration_objective_R2": 0.5442714716465118,
+    "n_pl_pixels": 665
+   },
+   {
+    "dx_um": 0,
+    "dy_um": 0.312,
+    "linear_topography": 0.42731419538406357,
+    "ridge_topography_group": 0.482613816999657,
+    "registration_objective_R2": 0.5806578653881429,
+    "n_pl_pixels": 661
+   },
+   {
+    "dx_um": 0,
+    "dy_um": -0.312,
+    "linear_topography": 0.4413956793114162,
+    "ridge_topography_group": 0.4378965224117882,
+    "registration_objective_R2": 0.574898106728382,
+    "n_pl_pixels": 664
+   },
+   {
+    "dx_um": 0.5,
+    "dy_um": 0,
+    "linear_topography": 0.20782146561591308,
+    "ridge_topography_group": 0.18712594259895599,
+    "registration_objective_R2": 0.4629916956244162,
+    "n_pl_pixels": 668
+   },
+   {
+    "dx_um": -0.5,
+    "dy_um": 0,
+    "linear_topography": 0.3383545791259507,
+    "ridge_topography_group": 0.3731177617175899,
+    "registration_objective_R2": 0.436290561434186,
+    "n_pl_pixels": 666
+   },
+   {
+    "dx_um": 0,
+    "dy_um": 0.5,
+    "linear_topography": 0.38145548616795133,
+    "ridge_topography_group": 0.43806490210516413,
+    "registration_objective_R2": 0.5605836516059663,
+    "n_pl_pixels": 668
+   },
+   {
+    "dx_um": 0,
+    "dy_um": -0.5,
+    "linear_topography": 0.4219010175263077,
+    "ridge_topography_group": 0.3977198743844973,
+    "registration_objective_R2": 0.5586893234230129,
+    "n_pl_pixels": 667
+   },
+   {
+    "dx_um": 1.0,
+    "dy_um": 0,
+    "linear_topography": -0.13311725465436108,
+    "ridge_topography_group": -0.1437168135745246,
+    "registration_objective_R2": 0.2682977562062697,
+    "n_pl_pixels": 668
+   },
+   {
+    "dx_um": -1.0,
+    "dy_um": 0,
+    "linear_topography": 0.020039023611421736,
+    "ridge_topography_group": 0.23098061635737122,
+    "registration_objective_R2": 0.1396095994424723,
+    "n_pl_pixels": 665
+   },
+   {
+    "dx_um": 0,
+    "dy_um": 1.0,
+    "linear_topography": 0.1879993743706817,
+    "ridge_topography_group": 0.2762463692772922,
+    "registration_objective_R2": 0.44270163203136637,
+    "n_pl_pixels": 667
+   },
+   {
+    "dx_um": 0,
+    "dy_um": -1.0,
+    "linear_topography": 0.2968010602939416,
+    "ridge_topography_group": 0.2114333206977409,
+    "registration_objective_R2": 0.43329696096864745,
+    "n_pl_pixels": 667
+   }
+  ],
+  "rotation_scale": [
+   {
+    "dtheta_deg": 1,
+    "dscale_frac": 0,
+    "linear_topography": 0.45382203724904435,
+    "ridge_topography_group": 0.4993524937476843,
+    "registration_objective_R2": 0.5881150076489294,
+    "n_pl_pixels": 661
+   },
+   {
+    "dtheta_deg": -1,
+    "dscale_frac": 0,
+    "linear_topography": 0.43748070444640974,
+    "ridge_topography_group": 0.4377211160355108,
+    "registration_objective_R2": 0.6033579870563899,
+    "n_pl_pixels": 663
+   },
+   {
+    "dtheta_deg": 3,
+    "dscale_frac": 0,
+    "linear_topography": 0.373700517409835,
+    "ridge_topography_group": 0.4744509979465711,
+    "registration_objective_R2": 0.5136483585563195,
+    "n_pl_pixels": 679
+   },
+   {
+    "dtheta_deg": -3,
+    "dscale_frac": 0,
+    "linear_topography": 0.3256088684832965,
+    "ridge_topography_group": 0.2571938370318856,
+    "registration_objective_R2": 0.5523343787671788,
+    "n_pl_pixels": 664
+   },
+   {
+    "dtheta_deg": 0,
+    "dscale_frac": 0.02,
+    "linear_topography": 0.35316085957331955,
+    "ridge_topography_group": 0.36286943129688287,
+    "registration_objective_R2": 0.5448736072150472,
+    "n_pl_pixels": 638
+   },
+   {
+    "dtheta_deg": 0,
+    "dscale_frac": -0.02,
+    "linear_topography": 0.4274490813839269,
+    "ridge_topography_group": 0.45130709124064794,
+    "registration_objective_R2": 0.5430497807881438,
+    "n_pl_pixels": 691
+   }
+  ],
+  "method": "PL->AFM transform displaced by the stated amount (PSF sigma fixed), the set of PL pixels inside the field recomputed, then the same 5-fold spatial CV with the linear models. 0.156 um = 1 AFM px, 0.5 um = 1 PL px.",
+  "summary_shift_0.156um": {
+   "linear_topography": [
+    0.4184863096537944,
+    0.47117855717689217
+   ],
+   "ridge_topography_group": [
+    0.43224795515644154,
+    0.490523119877732
+   ],
+   "registration_objective_R2": [
+    0.5939817836324814,
+    0.5965938761689722
+   ]
+  },
+  "summary_shift_0.312um": {
+   "linear_topography": [
+    0.328068302244768,
+    0.4414061761440591
+   ],
+   "ridge_topography_group": [
+    0.32740875187787255,
+    0.482613816999657
+   ],
+   "registration_objective_R2": [
+    0.542245800520506,
+    0.5806578653881429
+   ]
+  },
+  "summary_shift_0.5um": {
+   "linear_topography": [
+    0.20782146561591308,
+    0.4219010175263077
+   ],
+   "ridge_topography_group": [
+    0.18712594259895599,
+    0.43806490210516413
+   ],
+   "registration_objective_R2": [
+    0.436290561434186,
+    0.5605836516059663
+   ]
+  },
+  "summary_shift_1.0um": {
+   "linear_topography": [
+    -0.13311725465436108,
+    0.2968010602939416
+   ],
+   "ridge_topography_group": [
+    -0.1437168135745246,
+    0.2762463692772922
+   ],
+   "registration_objective_R2": [
+    0.1396095994424723,
+    0.44270163203136637
+   ]
+  }
+ },
+ "C_prediction_vs_topography": {
+  "pearson_pred_vs_topography": 0.9511114566784589,
+  "R2_pred_explained_by_topography_linear": 0.9046130030250197,
+  "R2_pred_explained_by_3_topography_features_linear": 0.9647900509060675,
+  "pearson_subPSF_part_pred_vs_subPSF_part_topography": 0.9607337312378318,
+  "pearson_mlp_map_vs_ridge_all_channel_map": 0.8932030639374465,
+  "std_subPSF_part_counts": 102.1325202022495,
+  "std_pred_counts": 161.08038485344545,
+  "note": "model output only: the primary model is a pixel-wise function of 3 topography features, so by construction its fine structure is a (mildly non-linear) transform of topography. Blurring the map with the PSF and comparing with measured PL is the training/CV loss itself and adds no independent validation."
+ },
+ "D_autocorrelation": {
+  "topography_1_over_e_length_x_um": 0.625,
+  "topography_1_over_e_length_y_um": 1.09375,
+  "registered_PL_1_over_e_length_x_um": 1.40625,
+  "topography_acf_x_at_0p5_1p5_3_4_um": [
+   0.5550786682762117,
+   -0.26060930041511216,
+   -0.15701818153771718,
+   -0.04515541404135325
+  ],
+  "registered_PL_acf_x_at_0p5_1p5_3_4_um": [
+   0.8173568439343345,
+   0.24088364825835878,
+   -0.06487024021663652,
+   0.10920386339444892
+  ],
+  "cv_buffer_um": 1.5,
+  "stripe_width_um": 4.0,
+  "psf_sigma_um": 0.5795390523683897,
+  "note": "The buffer (1.5 um) is about 2.5 effective PSF sigma, which reduces but does not remove optical overlap: Gaussian footprints (truncated at 3.5 sigma = 2.1 um in the forward model) of the closest train and test PL pixels still share AFM pixels. Measured PL is also still correlated across the buffer. See F for wider buffers. All folds come from one field of one sample."
+ },
+ "E_trEFM_without_right_edge": {
+  "full_field_5_stripes": {
+   "linear_topography": 0.4669921191712225,
+   "ols_topography_group": 0.4898284540618685,
+   "ridge_topography_group": 0.48984969215687835,
+   "ols_all_channels": 0.3774351550625683,
+   "ridge_all_channels": 0.3507553651692923,
+   "ridge_topography_plus_trEFM": 0.3382505311320676,
+   "ridge_trEFM_only": -0.1521037362668327,
+   "registration_objective_R2": 0.6137023251046153,
+   "n_pl_pixels": 668
+  },
+  "x_below_16um_4_stripes": {
+   "linear_topography": 0.44571449721231926,
+   "ols_topography_group": 0.5766465909922871,
+   "ridge_topography_group": 0.5762005799295303,
+   "ols_all_channels": 0.405008527505169,
+   "ridge_all_channels": 0.42363056756729345,
+   "ridge_topography_plus_trEFM": 0.4921095934899029,
+   "ridge_trEFM_only": -0.5388870646297388,
+   "registration_objective_R2": 0.6183400538111812,
+   "n_pl_pixels": 524
+  },
+  "note": "Second row: only PL pixels with x < 15.4 um (field cut at 16 um, i.e. > 2.5 PSF sigma from the x > 17.5 um edge excursion), 4 stripes of 4 um, same buffer. Linear models only. tr-EFM features are the organiser-processed tfp.npy / shift.npy / instfreq.npy products, not a re-processing of the raw HDF5."
+ },
+ "F_buffer_sensitivity": {
+  "rows": [
+   {
+    "buffer_um": 1.5,
+    "linear_topography": 0.4669921191712225,
+    "ridge_topography_group": 0.48984969215687835,
+    "registration_objective_R2": 0.6137023251046153,
+    "n_pl_pixels": 668
+   },
+   {
+    "buffer_um": 2.1,
+    "linear_topography": 0.46095718837796995,
+    "ridge_topography_group": 0.4846745083381918,
+    "registration_objective_R2": 0.6137023251046153,
+    "n_pl_pixels": 668
+   },
+   {
+    "buffer_um": 3.0,
+    "linear_topography": 0.43721477074251913,
+    "ridge_topography_group": 0.47751956230709447,
+    "registration_objective_R2": 0.6137023251046153,
+    "n_pl_pixels": 668
+   },
+   {
+    "buffer_um": 4.2,
+    "linear_topography": 0.39317082607446074,
+    "ridge_topography_group": 0.47263108660430564,
+    "registration_objective_R2": 0.6137023251046153,
+    "n_pl_pixels": 668
+   }
+  ],
+  "note": "Same folds and test pixels; only the gap between the test stripe and the training pixels changes. 4.2 um = two truncated kernel radii (no shared AFM pixel between any train and test footprint). A wider buffer also removes training data, so a drop cannot be assigned to overlap alone."
+ },
+ "G_registration_on_training_pixels_only": {
+  "R2": {
+   "linear_topography": 0.43131763907751697,
+   "ridge_topography_group": 0.40530508565246426
+  },
+  "R2_global_registration": {
+   "linear_topography": 0.4669921191712225,
+   "ridge_topography_group": 0.48984969215687835
+  },
+  "per_fold_registration": [
+   {
+    "fold": 0,
+    "theta_deg": 1.117343871621562,
+    "um_per_pl_px": 0.4956421699665271,
+    "x0_um": 0.34945462443892406,
+    "y0_um": -1.5796551937378063,
+    "psf_sigma_um": 0.518666086535852,
+    "dx_vs_global_um": 0.10073000162946172,
+    "dy_vs_global_um": -0.06992610477991268
+   },
+   {
+    "fold": 1,
+    "theta_deg": 1.3033110077320296,
+    "um_per_pl_px": 0.50272257815548,
+    "x0_um": 0.22866368233636075,
+    "y0_um": -1.809681911323179,
+    "psf_sigma_um": 0.6153295456902,
+    "dx_vs_global_um": -0.020060940473101585,
+    "dy_vs_global_um": -0.2999528223652854
+   },
+   {
+    "fold": 2,
+    "theta_deg": -0.39306056408350676,
+    "um_per_pl_px": 0.506614144529371,
+    "x0_um": -0.13073411577846078,
+    "y0_um": -1.2634656680129621,
+    "psf_sigma_um": 0.6372000352639537,
+    "dx_vs_global_um": -0.3794587385879231,
+    "dy_vs_global_um": 0.24626342094493148
+   },
+   {
+    "fold": 3,
+    "theta_deg": 2.284852219924305,
+    "um_per_pl_px": 0.5122625575212875,
+    "x0_um": 0.18206868077836624,
+    "y0_um": -1.6442227047895763,
+    "psf_sigma_um": 0.588012826294005,
+    "dx_vs_global_um": -0.0666559420310961,
+    "dy_vs_global_um": -0.13449361583168273
+   },
+   {
+    "fold": 4,
+    "theta_deg": 1.1800367942863406,
+    "um_per_pl_px": 0.5061028388762023,
+    "x0_um": 0.1489825003011051,
+    "y0_um": -1.62780381318708,
+    "psf_sigma_um": 0.4816033489463165,
+    "dx_vs_global_um": -0.09974212250835723,
+    "dy_vs_global_um": -0.11807472422918641
+   }
+  ],
+  "note": "For each fold the similarity transform and PSF sigma are re-fitted (same objective and multi-start search) on the training PL pixels only; the 668 pixels and their fold membership are kept from the global registration (so the pixel selection still uses all data). Linear models only; the MLP was not re-run."
+ }
+}

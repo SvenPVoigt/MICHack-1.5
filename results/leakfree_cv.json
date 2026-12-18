@@ -1,0 +1,409 @@
+{
+ "evaluated_on": "real data; 5-fold spatial cross-validation at PL (diffraction-limited) resolution through the PSF forward model; no ground truth at AFM resolution",
+ "protocol": "folds from a label-free prior geometry; registration and PSF width fitted per fold on training PL pixels only; MLP width and steps chosen per fold by inner leave-one-stripe-out CV on the training stripes, registration re-fitted per inner split; grid fixed for this re-analysis: [(4, 100), (4, 300), (4, 1000), (8, 100), (8, 300), (8, 1000), (32, 100), (32, 300), (32, 1000)]; buffer 1.5 um (optical footprints of the closest train/test pixels still overlap slightly)",
+ "n_pl_pixels": 669,
+ "primary_method": "mlp_topography_nested",
+ "results": {
+  "constant_mean": {
+   "R2": -0.2215110429144571,
+   "RMSE_counts": 117.78404914572016,
+   "R2_per_fold": [
+    -1.9072830473947802,
+    -0.05874439736334858,
+    -0.3424003610684936,
+    -1.4829121485335754,
+    -0.0009933543931346378
+   ]
+  },
+  "linear_topography": {
+   "R2": 0.41927072264383014,
+   "RMSE_counts": 81.21282958400255,
+   "R2_per_fold": [
+    -0.8312712971935576,
+    0.2800928989140268,
+    0.5804995484223416,
+    0.21596939788719427,
+    0.4252848716600919
+   ]
+  },
+  "ridge_topography_group": {
+   "R2": 0.431705577370989,
+   "RMSE_counts": 80.33864052943987,
+   "R2_per_fold": [
+    -0.36333150581224993,
+    0.3791441471828526,
+    0.5604895582420948,
+    0.07592398442527559,
+    0.19143162641667777
+   ]
+  },
+  "ridge_all_channels": {
+   "R2": 0.22729658427733057,
+   "RMSE_counts": 93.67942093643089,
+   "R2_per_fold": [
+    -0.16454782001665058,
+    0.20487967216914493,
+    0.47999286898116544,
+    0.03194025568047887,
+    -1.0399963292021792
+   ]
+  },
+  "ridge_topography_plus_trEFM": {
+   "R2": 0.22758730065158728,
+   "RMSE_counts": 93.6617966428667,
+   "R2_per_fold": [
+    -0.27733052501571165,
+    0.19492310686560688,
+    0.47654643128406093,
+    0.12371091649350052,
+    -1.0082803481940448
+   ]
+  },
+  "mlp_topography_nested": {
+   "R2": 0.43558010425924654,
+   "RMSE_counts": 80.06430509745636,
+   "R2_per_fold": [
+    -0.5333955360920064,
+    0.37625442844376655,
+    0.5771980762242097,
+    0.10131289478369876,
+    0.3052861165149299
+   ]
+  },
+  "mlp_topography_h8_300steps_as_in_main": {
+   "R2": 0.4437571501293428,
+   "RMSE_counts": 79.48222246619446,
+   "R2_per_fold": [
+    -0.5485238449014578,
+    0.37625442844376655,
+    0.5971580662576896,
+    0.14666469738677512,
+    0.3052861165149299
+   ]
+  },
+  "mlp_all_channels_h8_300steps": {
+   "R2": 0.15067867077083652,
+   "RMSE_counts": 98.21408996917003,
+   "R2_per_fold": [
+    -0.751235932011165,
+    0.2405130290976356,
+    0.5117277476407427,
+    -0.06626339253104563,
+    -1.132673634203822
+   ]
+  }
+ },
+ "differences": {
+  "nested_mlp_minus_linear_topography": {
+   "pooled_delta_R2": 0.016309381615416396,
+   "delta_RMSE_counts": -1.1485244865461937,
+   "block_bootstrap_95ci": [
+    -0.04733348639148794,
+    0.0725050325650026
+   ],
+   "frac_positive": 0.70475,
+   "per_fold_delta_R2": [
+    0.29787576110155123,
+    0.09616152952973978,
+    -0.0033014721981319273,
+    -0.11465650310349551,
+    -0.119998755145162
+   ],
+   "folds_won": 2,
+   "n_blocks": 50
+  },
+  "nested_mlp_minus_ridge_topography_group": {
+   "pooled_delta_R2": 0.0038745268882575123,
+   "delta_RMSE_counts": -0.2743354319835163,
+   "block_bootstrap_95ci": [
+    -0.018153409892148968,
+    0.027450473046945378
+   ],
+   "frac_positive": 0.62875,
+   "per_fold_delta_R2": [
+    -0.17006403027975647,
+    -0.0028897187390860557,
+    0.016708517982114923,
+    0.025388910358423167,
+    0.1138544900982521
+   ],
+   "folds_won": 3,
+   "n_blocks": 50
+  },
+  "ridge_topography_group_minus_linear_topography": {
+   "pooled_delta_R2": 0.012434854727158884,
+   "delta_RMSE_counts": -0.8741890545626774,
+   "block_bootstrap_95ci": [
+    -0.06572489269764686,
+    0.07980963855061647
+   ],
+   "frac_positive": 0.64725,
+   "per_fold_delta_R2": [
+    0.4679397913813077,
+    0.09905124826882583,
+    -0.02000999018024685,
+    -0.14004541346191868,
+    -0.2338532452434141
+   ],
+   "folds_won": 2,
+   "n_blocks": 50
+  },
+  "ridge_all_channels_minus_ridge_topography_group": {
+   "pooled_delta_R2": -0.20440899309365845,
+   "delta_RMSE_counts": 13.340780406991016,
+   "block_bootstrap_95ci": [
+    -0.4128962893470842,
+    -0.07007325178470394
+   ],
+   "frac_positive": 0.00025,
+   "per_fold_delta_R2": [
+    0.19878368579559935,
+    -0.17426447501370768,
+    -0.08049668926092934,
+    -0.043983728744796724,
+    -1.231427955618857
+   ],
+   "folds_won": 1,
+   "n_blocks": 50
+  },
+  "ridge_topography_plus_trEFM_minus_ridge_topography_group": {
+   "pooled_delta_R2": -0.20411827671940175,
+   "delta_RMSE_counts": 13.323156113426833,
+   "block_bootstrap_95ci": [
+    -0.4132647572607088,
+    -0.06613940180529122
+   ],
+   "frac_positive": 0.00025,
+   "per_fold_delta_R2": [
+    0.08600098079653828,
+    -0.18422104031724573,
+    -0.08394312695803385,
+    0.04778693206822493,
+    -1.1997119746107225
+   ],
+   "folds_won": 2,
+   "n_blocks": 50
+  },
+  "method": "paired difference of pooled held-out R2; 95% spatial block bootstrap (2 x 2 um blocks, 4000 draws) on fixed predictions in one field; no retraining uncertainty"
+ },
+ "uncertainty": {
+  "pooled": {
+   "coverage_50": 0.3901345291479821,
+   "coverage_68": 0.547085201793722,
+   "coverage_90": 0.8026905829596412,
+   "coverage_95": 0.8834080717488789
+  },
+  "per_stripe": {
+   "stripe1": {
+    "coverage_50": 0.21875,
+    "coverage_68": 0.359375,
+    "coverage_90": 0.640625,
+    "coverage_95": 0.6875
+   },
+   "stripe2": {
+    "coverage_50": 0.4142857142857143,
+    "coverage_68": 0.5928571428571429,
+    "coverage_90": 0.8357142857142857,
+    "coverage_95": 0.9357142857142857
+   },
+   "stripe3": {
+    "coverage_50": 0.5144927536231884,
+    "coverage_68": 0.6376811594202898,
+    "coverage_90": 0.8623188405797102,
+    "coverage_95": 0.927536231884058
+   },
+   "stripe4": {
+    "coverage_50": 0.38405797101449274,
+    "coverage_68": 0.5797101449275363,
+    "coverage_90": 0.8188405797101449,
+    "coverage_95": 0.9202898550724637
+   },
+   "stripe5": {
+    "coverage_50": 0.408,
+    "coverage_68": 0.552,
+    "coverage_90": 0.848,
+    "coverage_95": 0.936
+   }
+  },
+  "spearman_abs_err_vs_ens_std": 0.00021221194582924375,
+  "mean_ens_std_counts": 9.450940742814575,
+  "noise_term_per_fold_counts": [
+   60.763364946330086,
+   63.67198323885058,
+   66.4639051548731,
+   64.44463641471371,
+   63.4184777100514
+  ],
+  "definition": "interval = held-out forward-projected ensemble mean +/- z*sqrt(ens_std^2 + that fold's training-residual RMS^2); exact per fold"
+ },
+ "folds": [
+  {
+   "fold": 0,
+   "n_train": 520,
+   "n_test": 128,
+   "min_train_test_gap_x_um": 1.4090445652735921,
+   "theta_deg": 0.9813023722467054,
+   "um_per_pl_px": 0.4848494552071617,
+   "x0_um": 0.4956326288695262,
+   "y0_um": -1.3214109789935016,
+   "psf_sigma_um": 0.5283435027794279,
+   "registration_objective_R2_train": 0.6516559611689112,
+   "selected_hidden": 32,
+   "selected_steps": 100,
+   "inner_cv_R2": {
+    "h4_s100": 0.02255556317417229,
+    "h4_s300": 0.5225329863830508,
+    "h4_s1000": 0.5731906840731691,
+    "h8_s100": 0.20582244688720563,
+    "h8_s300": 0.5811977822610693,
+    "h8_s1000": 0.5460404704337509,
+    "h32_s100": 0.5836956666713053,
+    "h32_s300": 0.5636747957309229,
+    "h32_s1000": 0.3924934435429843
+   },
+   "noise_term_counts": 60.763364946330086
+  },
+  {
+   "fold": 1,
+   "n_train": 426,
+   "n_test": 140,
+   "min_train_test_gap_x_um": 1.2990072912363662,
+   "theta_deg": 2.0470794936771366,
+   "um_per_pl_px": 0.4966518641502758,
+   "x0_um": 0.5167800043756352,
+   "y0_um": -1.9584770303320986,
+   "psf_sigma_um": 0.6431032920015479,
+   "registration_objective_R2_train": 0.7273258749898308,
+   "selected_hidden": 8,
+   "selected_steps": 300,
+   "inner_cv_R2": {
+    "h4_s100": -0.2073340276563329,
+    "h4_s300": 0.42187219631436723,
+    "h4_s1000": 0.30026271096661805,
+    "h8_s100": 0.024191825896943575,
+    "h8_s300": 0.4284654424766652,
+    "h8_s1000": 0.26572434440918413,
+    "h32_s100": 0.42364744111526254,
+    "h32_s300": 0.3021429413432414,
+    "h32_s1000": -0.07852734832138619
+   },
+   "noise_term_counts": 63.67198323885058
+  },
+  {
+   "fold": 2,
+   "n_train": 410,
+   "n_test": 138,
+   "min_train_test_gap_x_um": 1.4984601229085879,
+   "theta_deg": -0.7293459137742779,
+   "um_per_pl_px": 0.5025481627447084,
+   "x0_um": -0.14407226053051553,
+   "y0_um": -0.9613653740839478,
+   "psf_sigma_um": 0.6312328075617497,
+   "registration_objective_R2_train": 0.6225666263652301,
+   "selected_hidden": 32,
+   "selected_steps": 100,
+   "inner_cv_R2": {
+    "h4_s100": -0.3733641079745358,
+    "h4_s300": -0.09093264797677558,
+    "h4_s1000": -0.28767637290238746,
+    "h8_s100": -0.22776291159193085,
+    "h8_s300": -0.11275025177836828,
+    "h8_s1000": -0.26961661717613494,
+    "h32_s100": -0.0817060589285743,
+    "h32_s300": -0.3366361670133584,
+    "h32_s1000": -0.32171748891030716
+   },
+   "noise_term_counts": 66.4639051548731
+  },
+  {
+   "fold": 3,
+   "n_train": 405,
+   "n_test": 138,
+   "min_train_test_gap_x_um": 1.5506296993779127,
+   "theta_deg": 0.923282107674845,
+   "um_per_pl_px": 0.5061625578758102,
+   "x0_um": 0.02868630165214072,
+   "y0_um": -1.0589049227696639,
+   "psf_sigma_um": 0.6163465364619337,
+   "registration_objective_R2_train": 0.5885754889573702,
+   "selected_hidden": 32,
+   "selected_steps": 100,
+   "inner_cv_R2": {
+    "h4_s100": -0.2577772435743295,
+    "h4_s300": 0.24882094732540883,
+    "h4_s1000": 0.21021733167410772,
+    "h8_s100": 0.019310066527615022,
+    "h8_s300": 0.22924624512736558,
+    "h8_s1000": 0.2656080206402637,
+    "h32_s100": 0.27748673280577296,
+    "h32_s300": 0.188818291217142,
+    "h32_s1000": -0.13993495732252081
+   },
+   "noise_term_counts": 64.44463641471371
+  },
+  {
+   "fold": 4,
+   "n_train": 478,
+   "n_test": 125,
+   "min_train_test_gap_x_um": 1.5320637788915654,
+   "theta_deg": 0.9094969897690862,
+   "um_per_pl_px": 0.5000714144353757,
+   "x0_um": 0.046511582079474895,
+   "y0_um": -1.0733088578687557,
+   "psf_sigma_um": 0.4646968706659875,
+   "registration_objective_R2_train": 0.6237377287748207,
+   "selected_hidden": 8,
+   "selected_steps": 300,
+   "inner_cv_R2": {
+    "h4_s100": -0.26698741622150757,
+    "h4_s300": 0.3156145920675385,
+    "h4_s1000": 0.36801401491315655,
+    "h8_s100": -0.07340192815455304,
+    "h8_s300": 0.44559382524160507,
+    "h8_s1000": 0.15530191417664785,
+    "h32_s100": 0.43197877206534097,
+    "h32_s300": 0.3379042436358778,
+    "h32_s1000": -0.3825371591688531
+   },
+   "noise_term_counts": 63.4184777100514
+  }
+ ],
+ "registration_spread_over_training_folds": {
+  "parameters": [
+   "theta_deg",
+   "um_per_pl_px",
+   "x0_um",
+   "y0_um",
+   "psf_sigma_um"
+  ],
+  "mean": [
+   0.826363009918699,
+   0.49805669088266635,
+   0.18870765128925232,
+   -1.2746934328095934,
+   0.5767446018941292
+  ],
+  "sd": [
+   0.9938171065507682,
+   0.008159995749512646,
+   0.2993340253259955,
+   0.4046719158270071,
+   0.07719798248666708
+  ],
+  "min": [
+   -0.7293459137742779,
+   0.4848494552071617,
+   -0.14407226053051553,
+   -1.9584770303320986,
+   0.4646968706659875
+  ],
+  "max": [
+   2.0470794936771366,
+   0.5061625578758102,
+   0.5167800043756352,
+   -0.9613653740839478,
+   0.6431032920015479
+  ],
+  "note": "five fits, each without one 4 um stripe (+ buffer), on overlapping training sets; stability of the fitted parameters (x0, y0 = offsets at the ROI origin), not a geometric accuracy: absolute accuracy is unknown (no landmarks)"
+ }
+}

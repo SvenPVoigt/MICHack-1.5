@@ -1,0 +1,63 @@
+{
+ "note": "Narration is the presenter's own recorded explanation; see script.md.",
+ "slides": [
+  {
+   "title": "Predicting sharp PL maps from AFM (MICHack 1.5)",
+   "bullets": [
+    "Goal: predict a photoluminescence (PL) map of a perovskite film at AFM resolution",
+    "AFM pixels are 156 nm; the measured PL is blurred by diffraction",
+    "Team: Maximal Intelligence"
+   ],
+   "image": "../figures/video_goal.png",
+   "seconds": 10.6,
+   "spoken_seconds": 8.6,
+   "pause_seconds": 2.0
+  },
+  {
+   "title": "The data",
+   "bullets": [
+    "Processed AFM maps and the raw recordings, from the organisers' open dataset",
+    "Zenodo 10.5281/zenodo.24968106, CC BY 4.0"
+   ],
+   "image": "../figures/video_data.png",
+   "seconds": 7.8,
+   "spoken_seconds": 5.3,
+   "pause_seconds": 2.5
+  },
+  {
+   "title": "A small neural network",
+   "bullets": [
+    "Topography features go in, a PL map at AFM resolution comes out",
+    "8 networks per validation fold, 16 for the final map"
+   ],
+   "image": "../figures/video_pipeline.png",
+   "seconds": 13.5,
+   "spoken_seconds": 11.0,
+   "pause_seconds": 2.5
+  },
+  {
+   "title": "Training without sharp ground truth",
+   "bullets": [
+    "No PL was measured at AFM resolution",
+    "So we blur the predicted map with the fitted optical blur and compare it with the measured PL",
+    "In separate spatial cross-validation, predictions explain 44 % of measured PL variance"
+   ],
+   "image": "../figures/video_blur_compare.png",
+   "seconds": 19.0,
+   "spoken_seconds": 15.0,
+   "pause_seconds": 4.0
+  },
+  {
+   "title": "The sharper PL map",
+   "bullets": [
+    "Top: what the microscope measured",
+    "Bottom: our prediction at AFM resolution",
+    "The fine detail cannot be checked directly, because no sharp PL measurement exists"
+   ],
+   "image": "../figures/video_sharp_map.png",
+   "seconds": 13.0,
+   "spoken_seconds": 4.0,
+   "pause_seconds": 9.0
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "pixel_order_check_r_rowmajor": 0.9934044012047342,
+  "n_pixels_sampled": 150,
+  "full_trace_r_median": 0.8722447591285305,
+  "full_trace_r_p5_p95": [
+    0.7972934759419625,
+    0.9041190127905584
+  ],
+  "residual_r_same_pixel_median": 0.5719885872346997,
+  "residual_r_other_pixel_median": 0.06697570893972794,
+  "dip_depth_r": 0.9950193496676782,
+  "dip_ratio_npy_over_h5": 0.16746787725647277,
+  "tfp_npy_vs_h5_r": -0.005406674116502522,
+  "tfp_npy_median_us": 103.9000015258789,
+  "tfp_h5_median_us": 35.19999694824219,
+  "shift_npy_vs_h5_r": 0.9934044012047342,
+  "edge_value_offset_Hz": 2715126.71875,
+  "inst_freq_000_equals_001": true
+}

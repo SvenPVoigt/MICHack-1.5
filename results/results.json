@@ -1,0 +1,525 @@
+{
+  "task": "MICHack 1.5 sub-diffraction PL prediction",
+  "evaluation": {
+    "split": "5-fold spatial CV: AFM field (20x10 um) cut into 5 vertical stripes of 4 um along x; test = PL pixels whose centre lies in the stripe; train = PL pixels > 1.5 um away from the stripe (buffer > 2.5x PSF sigma). PL pixels kept only if > 0.6 um inside the AFM field.",
+    "forward_model": "high-res AFM-grid prediction (156 nm px) -> Gaussian PSF sigma=0.580 um (fitted during registration) convolved with 0.5 um pixel box -> sampled at registered raw PL pixel centres",
+    "metrics": "R2 = 1 - SSE/SST over all held-out PL pixels pooled across folds (SST about the pooled measured mean); RMSE in raw PL counts; pearson_r_pooled between measured and held-out forward-projected prediction; R2_centred_per_stripe = R2 after subtracting, within each held-out stripe, the mean of measured and of predicted PL (scores only the spatial pattern, not the stripe-level offset caused by the illumination gradient); mean_within_stripe_pearson_r = average over the 5 stripes of Pearson r",
+    "ground_truth": "No sub-diffraction PL ground truth exists: all scores are at PL (diffraction-limited) resolution after the forward model.",
+    "n_pl_pixels": 668
+  },
+  "registration": {
+    "kpfm_to_trEFM": {
+      "kpfm_template_ncc": 0.9695214033126831,
+      "kpfm_offset_px_128grid": [
+        -0.26482251286506653,
+        32.29924011230469
+      ],
+      "kpfm_ncc_after": 0.978644809614564
+    },
+    "pl_to_afm": {
+      "theta_deg_rel_organiser_rot95": 1.2686242039974185,
+      "um_per_pl_px": 0.4994834851558383,
+      "x0_um": 0.24872462280946234,
+      "y0_um": -1.5097290889578936,
+      "psf_sigma_um": 0.5795390523683897,
+      "R2_topography_plus_plane": 0.6137023255702105,
+      "note": "similarity transform from the organiser rotated frame (raw[::-1] rotated 95 deg) to AFM um; fitted on ALL PL pixels using topography only (+linear illumination plane)"
+    },
+    "alternative_channels": {
+      "note": "side-check: same objective as the topography registration (R2 of PL vs PSF-blurred channel + linear plane, multi-start Nelder-Mead over theta, scale, x0, y0, sigma), fitted with each channel alone; nominal scale 0.5 um/px",
+      "topo": {
+        "theta_deg": 1.2686242039974185,
+        "um_per_pl_px": 0.4994834851558383,
+        "x0_um": 0.24872462280946234,
+        "y0_um": -1.5097290889578936,
+        "psf_sigma_um": 0.5795390523683897,
+        "R2_channel_plus_plane": 0.6137023251046153
+      },
+      "tfp": {
+        "theta_deg": -1.0179637487944393,
+        "um_per_pl_px": 0.4587180952605463,
+        "x0_um": -0.0989970981904306,
+        "y0_um": -0.544723796031593,
+        "psf_sigma_um": 0.7831458166694505,
+        "R2_channel_plus_plane": 0.5489600942057875
+      },
+      "shift": {
+        "theta_deg": -11.916628287556506,
+        "um_per_pl_px": 1.051028274774386,
+        "x0_um": -2.6760625571239895,
+        "y0_um": -0.6474386492157527,
+        "psf_sigma_um": 3.9428751660749803,
+        "R2_channel_plus_plane": 0.7112795558860867
+      },
+      "trEFM_pc2": {
+        "theta_deg": 11.577981691664009,
+        "um_per_pl_px": 0.8995488728946748,
+        "x0_um": -1.2553128839985699,
+        "y0_um": 4.632813132559227,
+        "psf_sigma_um": 5.102368935212969,
+        "R2_channel_plus_plane": 0.7019379714195768
+      },
+      "skpm_potential": {
+        "theta_deg": 15.304846669265945,
+        "um_per_pl_px": 0.8631491624594751,
+        "x0_um": -0.3954600381468234,
+        "y0_um": -0.6192836387142424,
+        "psf_sigma_um": 1.2595521408886912,
+        "R2_channel_plus_plane": 0.6909709466565956
+      },
+      "phase": {
+        "theta_deg": -2.8547306670857258,
+        "um_per_pl_px": 0.5278763306207358,
+        "x0_um": 0.16660536945003784,
+        "y0_um": -0.9940921294871211,
+        "psf_sigma_um": 0.8184041731976761,
+        "R2_channel_plus_plane": 0.5208067765397266
+      },
+      "amplitude": {
+        "theta_deg": -1.7100637515262744,
+        "um_per_pl_px": 0.5088955947261815,
+        "x0_um": -1.733353665055319,
+        "y0_um": -0.7803141166204379,
+        "psf_sigma_um": 1.3005532836701912,
+        "R2_channel_plus_plane": 0.4645502171616658
+      }
+    }
+  },
+  "results": {
+    "a_constant_mean": {
+      "R2": -0.22301824208351628,
+      "RMSE_counts": 116.76264713922295,
+      "R2_centred_per_stripe": 0.0,
+      "mean_within_stripe_pearson_r": null,
+      "R2_per_fold": [
+        -1.9407782885523592,
+        -0.0938994229401906,
+        -0.29075372986815196,
+        -1.4309585516037457,
+        -0.0005956911147873001
+      ],
+      "pearson_r_pooled": -0.46574321363211807
+    },
+    "b_linear_topography": {
+      "R2": 0.46699211994906775,
+      "RMSE_counts": 77.08223167511248,
+      "R2_centred_per_stripe": 0.5116646628471035,
+      "mean_within_stripe_pearson_r": 0.7002601770870479,
+      "R2_per_fold": [
+        -0.7644353132240349,
+        0.4204833572618095,
+        0.611219128498595,
+        0.2931925885471237,
+        0.4382865621587715
+      ],
+      "pearson_r_pooled": 0.6854027768089012
+    },
+    "c_linear_all_channels": {
+      "R2": 0.3774351655859587,
+      "RMSE_counts": 83.30666674605177,
+      "R2_centred_per_stripe": 0.4300438454569787,
+      "mean_within_stripe_pearson_r": 0.6586220437003607,
+      "R2_per_fold": [
+        -0.07372445191663735,
+        0.34681303555846654,
+        0.4884623716659352,
+        0.14510276662287536,
+        -0.18320710472181445
+      ],
+      "pearson_r_pooled": 0.6690898761506453
+    },
+    "c2_ridge_all_channels": {
+      "R2": 0.3507553720237788,
+      "RMSE_counts": 85.07298029341842,
+      "R2_centred_per_stripe": 0.4481852744633479,
+      "mean_within_stripe_pearson_r": 0.6649285300767399,
+      "R2_per_fold": [
+        -0.1243274098973175,
+        0.36223562633567086,
+        0.5195913598892,
+        0.12801469235501572,
+        -0.3657731973332252
+      ],
+      "pearson_r_pooled": 0.6586128499027597
+    },
+    "d_interpolated_measured_PL": {
+      "R2": -0.3338971686749914,
+      "RMSE_counts": 121.94068779728046,
+      "R2_centred_per_stripe": -0.5331805279531852,
+      "mean_within_stripe_pearson_r": -0.10818399848186677,
+      "R2_per_fold": [
+        -0.7768260188033078,
+        -0.4778788013708306,
+        -0.5076951002629624,
+        -1.2042410594879867,
+        -0.8917862270454935
+      ],
+      "pearson_r_pooled": 0.09141828672285644
+    },
+    "ridge_topography_group": {
+      "R2": 0.4898496919905738,
+      "RMSE_counts": 75.41131978994267,
+      "R2_centred_per_stripe": 0.5565687373304116,
+      "mean_within_stripe_pearson_r": 0.7188662994654621,
+      "R2_per_fold": [
+        -0.36410975880653407,
+        0.49690664862927003,
+        0.6115711539608487,
+        0.2322873377032899,
+        0.3039786931837296
+      ],
+      "pearson_r_pooled": 0.7074486150455475
+    },
+    "mlp_ensemble_topography_group": {
+      "R2": 0.5208968187551195,
+      "RMSE_counts": 73.08058114099963,
+      "R2_centred_per_stripe": 0.5522528034011929,
+      "mean_within_stripe_pearson_r": 0.7191753552810976,
+      "R2_per_fold": [
+        -0.33947333419425374,
+        0.46433756476028243,
+        0.6222537987643426,
+        0.3237810613285048,
+        0.4277252901296249
+      ],
+      "pearson_r_pooled": 0.726925020771258
+    },
+    "mlp_ensemble_all_channels": {
+      "R2": 0.2860240330678785,
+      "RMSE_counts": 89.21322961436545,
+      "R2_centred_per_stripe": 0.422828531233132,
+      "mean_within_stripe_pearson_r": 0.6465180604787037,
+      "R2_per_fold": [
+        -0.5377890437593438,
+        0.3714759601727189,
+        0.3994674190834998,
+        0.035551694389127975,
+        -0.2659180301723312
+      ],
+      "pearson_r_pooled": 0.6066528794371989
+    },
+    "cnn3x3_ensemble_all_channels": {
+      "R2": -1.2851096022650288,
+      "RMSE_counts": 159.60297508461025,
+      "R2_centred_per_stripe": -0.188738701820361,
+      "mean_within_stripe_pearson_r": 0.6493063652137723,
+      "R2_per_fold": [
+        -0.474590949959959,
+        0.4149758851173243,
+        0.4792751341395304,
+        0.1306866656272203,
+        -10.233705335484348
+      ],
+      "pearson_r_pooled": 0.44659739541404925
+    }
+  },
+  "primary_method": "mlp_ensemble_topography_group",
+  "uncertainty_calibration_heldout": {
+    "coverage_50": 0.4221556886227545,
+    "coverage_68": 0.6002994011976048,
+    "coverage_90": 0.8488023952095808,
+    "coverage_95": 0.9146706586826348,
+    "spearman_abs_err_vs_ens_std": 0.0027845291660981895,
+    "mean_ens_std_counts": 10.265332573341679,
+    "mean_noise_counts": 63.97476593052142,
+    "coverage_per_stripe_exact": {
+      "stripe1": {
+        "coverage_50": 0.22580645161290322,
+        "coverage_68": 0.4112903225806452,
+        "coverage_90": 0.7016129032258065,
+        "coverage_95": 0.782258064516129
+      },
+      "stripe2": {
+        "coverage_50": 0.463768115942029,
+        "coverage_68": 0.644927536231884,
+        "coverage_90": 0.8985507246376812,
+        "coverage_95": 0.9637681159420289
+      },
+      "stripe3": {
+        "coverage_50": 0.5069444444444444,
+        "coverage_68": 0.6875,
+        "coverage_90": 0.8888888888888888,
+        "coverage_95": 0.9375
+      },
+      "stripe4": {
+        "coverage_50": 0.5107913669064749,
+        "coverage_68": 0.6402877697841727,
+        "coverage_90": 0.8848920863309353,
+        "coverage_95": 0.9640287769784173
+      },
+      "stripe5": {
+        "coverage_50": 0.37398373983739835,
+        "coverage_68": 0.5934959349593496,
+        "coverage_90": 0.8536585365853658,
+        "coverage_95": 0.9105691056910569
+      }
+    },
+    "noise_term_per_fold_counts": [
+      60.53780332024314,
+      64.14743763144222,
+      66.64614979098356,
+      65.33902279782716,
+      62.57674713771967
+    ],
+    "definition": "interval = forward-projected ensemble mean +/- z*sqrt(ens_std^2 + train-residual RMS^2), held-out PL pixels"
+  },
+  "feature_importance_groups": {
+    "topography": {
+      "mlp_R2_without_group": 0.1770905706666741,
+      "mlp_R2_only_group": 0.5076801171488311,
+      "mlp_deltaR2_when_dropped": 0.10893346240120438,
+      "mlp_R2c_only_group": 0.5517298660146901,
+      "ridge_R2_without_group": -0.20016495080069308,
+      "ridge_R2_only_group": 0.4898496919905738,
+      "ridge_deltaR2_when_dropped": 0.5509203228244719,
+      "ridge_R2c_only_group": 0.5565687373304116
+    },
+    "trEFM": {
+      "mlp_R2_without_group": 0.5051391880081695,
+      "mlp_R2_only_group": -0.007159747147760465,
+      "mlp_deltaR2_when_dropped": -0.219115154940291,
+      "mlp_R2c_only_group": 0.13672928768002812,
+      "ridge_R2_without_group": 0.47632375157594553,
+      "ridge_R2_only_group": -0.15210373369781305,
+      "ridge_deltaR2_when_dropped": -0.1255683795521667,
+      "ridge_R2c_only_group": 0.028692973754792517
+    },
+    "SKPM": {
+      "mlp_R2_without_group": 0.37473757926298346,
+      "mlp_R2_only_group": -0.03484122565078662,
+      "mlp_deltaR2_when_dropped": -0.08871354619510496,
+      "mlp_R2c_only_group": 0.037406091849846446,
+      "ridge_R2_without_group": 0.3379316407331614,
+      "ridge_R2_only_group": -0.2221191754879852,
+      "ridge_deltaR2_when_dropped": 0.012823731290617424,
+      "ridge_R2c_only_group": -0.03633449236508035
+    },
+    "phase_amp": {
+      "mlp_R2_without_group": 0.3880786385281375,
+      "mlp_R2_only_group": -0.11042534130814419,
+      "mlp_deltaR2_when_dropped": -0.10205460546025902,
+      "mlp_R2c_only_group": 0.043978299463650505,
+      "ridge_R2_without_group": 0.3545690359825793,
+      "ridge_R2_only_group": -0.40522595259719507,
+      "ridge_deltaR2_when_dropped": -0.0038136639588004506,
+      "ridge_R2c_only_group": 0.007834939141269759
+    }
+  },
+  "ridge_standardized_coefficients_alldata": {
+    "topo": 163.27554561990107,
+    "topo_grad": 45.2359318854882,
+    "topo_lap": -28.47522396144809,
+    "tfp": 10.163000835025132,
+    "shift": -64.36410901353993,
+    "trEFM_pc2": -4.440976383418569,
+    "trEFM_trecover": -4.9549693997414614,
+    "skpm_potential": 24.223722848710644,
+    "phase": 3.4557982302017933,
+    "amplitude": -53.79973146012421
+  },
+  "pixel_spearman_blurred_feature_vs_PL": {
+    "topo": 0.743390364442338,
+    "topo_grad": 0.1851916593596539,
+    "topo_lap": 0.6002439383690342,
+    "tfp": -0.270352297525622,
+    "shift": -0.30039878663491903,
+    "trEFM_pc2": 0.012402355775221334,
+    "trEFM_trecover": -0.00990272629738537,
+    "skpm_potential": -0.2331817446600387,
+    "phase": 0.15425098869263767,
+    "amplitude": 0.004005841589200593
+  },
+  "feature_pearson_with_x_position": {
+    "topo": -2.2852326623478928e-15,
+    "topo_grad": 0.1274798710017788,
+    "topo_lap": -0.003927615457372859,
+    "tfp": 0.0400364034325796,
+    "shift": -0.2102080987195211,
+    "trEFM_pc2": -0.31147071704129753,
+    "trEFM_trecover": 0.0976314892785247,
+    "skpm_potential": 0.002988998855684101,
+    "phase": 0.001330290433043101,
+    "amplitude": -0.037469050347469314,
+    "PL_measured": 0.31789807010543897
+  },
+  "trpl_lifetimes": [
+    {
+      "label": "A",
+      "type": "peak",
+      "x_um": 6.585599393381273,
+      "y_um": 5.6250860874457445,
+      "inside_afm": true,
+      "tau_stretch_ns": 9.172441140286029,
+      "beta": 0.5655992058643703,
+      "tau_avg_ns": 14.973158532821532,
+      "counts_peak": 2956.0,
+      "tfp_psfavg": 103.3918032028792,
+      "shift_psfavg": -35.012129836201986,
+      "trEFM_trecover_psfavg": 308.0412924156117,
+      "topo_psfavg": 3.9080646659013327,
+      "PL_measured_interp": 1764.5898469038304,
+      "PL_pred_psfavg": 1756.8766520776244
+    },
+    {
+      "label": "B",
+      "type": "peak",
+      "x_um": 12.078570980663269,
+      "y_um": 5.746729527329749,
+      "inside_afm": true,
+      "tau_stretch_ns": 7.477976644533006,
+      "beta": 0.5227778641655594,
+      "tau_avg_ns": 13.821332986959991,
+      "counts_peak": 2740.0,
+      "tfp_psfavg": 103.53194769607484,
+      "shift_psfavg": -32.26168983759905,
+      "trEFM_trecover_psfavg": 312.0753496279434,
+      "topo_psfavg": 28.925281983164886,
+      "PL_measured_interp": 1783.2985792567238,
+      "PL_pred_psfavg": 1801.2743248982947
+    },
+    {
+      "label": "C",
+      "type": "peak",
+      "x_um": 16.040283924172723,
+      "y_um": 7.333280643776842,
+      "inside_afm": true,
+      "tau_stretch_ns": 8.303858291322939,
+      "beta": 0.5730912431340629,
+      "tau_avg_ns": 13.300250652155164,
+      "counts_peak": 3689.0,
+      "tfp_psfavg": 103.53929133795472,
+      "shift_psfavg": -37.71063937962911,
+      "trEFM_trecover_psfavg": 310.17496821562816,
+      "topo_psfavg": 17.525802293525178,
+      "PL_measured_interp": 1809.5159110968648,
+      "PL_pred_psfavg": 1800.745343485067
+    },
+    {
+      "label": "D",
+      "type": "valley",
+      "x_um": 7.54008752202018,
+      "y_um": 7.644647290072655,
+      "inside_afm": true,
+      "tau_stretch_ns": 8.6844642735588,
+      "beta": 0.5551004452230316,
+      "tau_avg_ns": 14.577502608149722,
+      "counts_peak": 2483.0,
+      "tfp_psfavg": 103.88952898117233,
+      "shift_psfavg": -32.176789423161146,
+      "trEFM_trecover_psfavg": 308.7710213651736,
+      "topo_psfavg": 15.84821356015728,
+      "PL_measured_interp": 1744.0128177960837,
+      "PL_pred_psfavg": 1754.7918612777487
+    },
+    {
+      "label": "E",
+      "type": "valley",
+      "x_um": 9.159814122072001,
+      "y_um": 2.184851186395384,
+      "inside_afm": true,
+      "tau_stretch_ns": 7.413201309595156,
+      "beta": 0.5607047202507931,
+      "tau_avg_ns": 12.25739596401648,
+      "counts_peak": 2785.0,
+      "tfp_psfavg": 102.92631623122904,
+      "shift_psfavg": -36.91921220805299,
+      "trEFM_trecover_psfavg": 315.22248794525217,
+      "topo_psfavg": 14.719175034369941,
+      "PL_measured_interp": 1822.6613681806039,
+      "PL_pred_psfavg": 1751.7019275161351
+    },
+    {
+      "label": "F",
+      "type": "valley",
+      "x_um": 15.596215343457997,
+      "y_um": 4.82541688229557,
+      "inside_afm": true,
+      "tau_stretch_ns": 8.597069346163698,
+      "beta": 0.5537087920356929,
+      "tau_avg_ns": 14.485933495439559,
+      "counts_peak": 2478.0,
+      "tfp_psfavg": 103.53612542155338,
+      "shift_psfavg": -32.198738561945056,
+      "trEFM_trecover_psfavg": 318.8274763597569,
+      "topo_psfavg": -24.666576516247833,
+      "PL_measured_interp": 1667.3823812436106,
+      "PL_pred_psfavg": 1576.7500173912088
+    }
+  ],
+  "lifetime_correlations": {
+    "tfp_psfavg": {
+      "spearman": 0.2571428571428572,
+      "spearman_p": 0.6227871720116619,
+      "pearson": 0.6918758347752035,
+      "pearson_p": 0.12778402045477624,
+      "n": 6
+    },
+    "shift_psfavg": {
+      "spearman": 0.6,
+      "spearman_p": 0.208,
+      "pearson": 0.6383597943040619,
+      "pearson_p": 0.17252714662175675,
+      "n": 6
+    },
+    "trEFM_trecover_psfavg": {
+      "spearman": -0.6,
+      "spearman_p": 0.208,
+      "pearson": -0.31936049279847095,
+      "pearson_p": 0.5372452286707103,
+      "n": 6
+    },
+    "topo_psfavg": {
+      "spearman": -0.3714285714285715,
+      "spearman_p": 0.4684781341107872,
+      "pearson": -0.39570855314574027,
+      "pearson_p": 0.437418233429279,
+      "n": 6
+    },
+    "PL_measured_interp": {
+      "spearman": -0.7714285714285715,
+      "spearman_p": 0.07239650145772594,
+      "pearson": -0.6956920785442021,
+      "pearson_p": 0.1248150060367117,
+      "n": 6
+    },
+    "PL_pred_psfavg": {
+      "spearman": -0.028571428571428574,
+      "spearman_p": 0.9571545189504373,
+      "pearson": -0.30659337378494206,
+      "pearson_p": 0.5545197507590723,
+      "n": 6
+    }
+  },
+  "features": [
+    "topo",
+    "topo_grad",
+    "topo_lap",
+    "tfp",
+    "shift",
+    "trEFM_pc2",
+    "trEFM_trecover",
+    "skpm_potential",
+    "phase",
+    "amplitude"
+  ],
+  "groups": {
+    "topography": [
+      "topo",
+      "topo_grad",
+      "topo_lap"
+    ],
+    "trEFM": [
+      "tfp",
+      "shift",
+      "trEFM_pc2",
+      "trEFM_trecover"
+    ],
+    "SKPM": [
+      "skpm_potential"
+    ],
+    "phase_amp": [
+      "phase",
+      "amplitude"
+    ]
+  }
+}

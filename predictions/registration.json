@@ -1,0 +1,114 @@
+{
+ "description": "Registered AFM channels and measured PL on the tr-EFM/AFM grid for MICHack task 1.5 (derived from Zenodo 10.5281/zenodo.24968106, CC BY 4.0).",
+ "grid": {
+  "shape_rows_cols": [
+   64,
+   128
+  ],
+  "axis_order": "array[row, col] = [y, x]; row 0 = y 0 (plot with origin='lower'), col 0 = x 0",
+  "extent_um": {
+   "x": [
+    0,
+    20
+   ],
+   "y": [
+    0,
+    10
+   ]
+  },
+  "pixel_size_um": 0.15625,
+  "pixel_centre_um": "x = (col + 0.5) * 0.15625, y = (row + 0.5) * 0.15625"
+ },
+ "files": {
+  "afm_registered_channels.npz": {
+   "names": "(10,) feature names, order of 'stack'",
+   "stack": "(10, 64, 128) float32, z-scored model input features (dimensionless): topo, topo_grad, topo_lap, tfp, shift, trEFM_pc2, trEFM_trecover, skpm_potential, phase, amplitude",
+   "raw_topo": "(64,128) topography, line-flattened, nm",
+   "raw_tfp": "(64,128) tFP from organiser tfp.npy, us",
+   "raw_shift": "(64,128) frequency shift from organiser shift.npy, Hz",
+   "raw_kpfm_height": "(64,128) KPFM-scan height, line-flattened, nm, resampled onto the tr-EFM grid",
+   "raw_amplitude": "(64,128) KPFM-scan amplitude, file units",
+   "raw_phase": "(64,128) KPFM-scan phase, line-flattened, file units (deg)",
+   "raw_potential": "(64,128) SKPM surface potential, line-flattened, mV"
+  },
+  "PL_registered_on_AFM_grid.npy": "(64,128) float32, measured PL (raw counts) resampled onto the AFM grid with the transform below; still diffraction-limited (not a prediction)"
+ },
+ "kpfm_to_trEFM": {
+  "kpfm_template_ncc": 0.9695214033126831,
+  "kpfm_offset_px_128grid": [
+   -0.26482251286506653,
+   32.29924011230469
+  ],
+  "kpfm_ncc_after": 0.978644809614564
+ },
+ "pl_to_afm": {
+  "theta_deg_rel_organiser_rot95": 1.2686242039974185,
+  "um_per_pl_px": 0.4994834851558383,
+  "x0_um": 0.24872462280946234,
+  "y0_um": -1.5097290889578936,
+  "psf_sigma_um": 0.5795390523683897,
+  "R2_topography_plus_plane": 0.6137023255702105,
+  "note": "similarity transform from the organiser rotated frame (raw[::-1] rotated 95 deg) to AFM um; fitted on ALL PL pixels using topography only (+linear illumination plane)"
+ },
+ "alternative_channels": {
+  "note": "side-check: same objective as the topography registration (R2 of PL vs PSF-blurred channel + linear plane, multi-start Nelder-Mead over theta, scale, x0, y0, sigma), fitted with each channel alone; nominal scale 0.5 um/px",
+  "topo": {
+   "theta_deg": 1.2686242039974185,
+   "um_per_pl_px": 0.4994834851558383,
+   "x0_um": 0.24872462280946234,
+   "y0_um": -1.5097290889578936,
+   "psf_sigma_um": 0.5795390523683897,
+   "R2_channel_plus_plane": 0.6137023251046153
+  },
+  "tfp": {
+   "theta_deg": -1.0179637487944393,
+   "um_per_pl_px": 0.4587180952605463,
+   "x0_um": -0.0989970981904306,
+   "y0_um": -0.544723796031593,
+   "psf_sigma_um": 0.7831458166694505,
+   "R2_channel_plus_plane": 0.5489600942057875
+  },
+  "shift": {
+   "theta_deg": -11.916628287556506,
+   "um_per_pl_px": 1.051028274774386,
+   "x0_um": -2.6760625571239895,
+   "y0_um": -0.6474386492157527,
+   "psf_sigma_um": 3.9428751660749803,
+   "R2_channel_plus_plane": 0.7112795558860867
+  },
+  "trEFM_pc2": {
+   "theta_deg": 11.577981691664009,
+   "um_per_pl_px": 0.8995488728946748,
+   "x0_um": -1.2553128839985699,
+   "y0_um": 4.632813132559227,
+   "psf_sigma_um": 5.102368935212969,
+   "R2_channel_plus_plane": 0.7019379714195768
+  },
+  "skpm_potential": {
+   "theta_deg": 15.304846669265945,
+   "um_per_pl_px": 0.8631491624594751,
+   "x0_um": -0.3954600381468234,
+   "y0_um": -0.6192836387142424,
+   "psf_sigma_um": 1.2595521408886912,
+   "R2_channel_plus_plane": 0.6909709466565956
+  },
+  "phase": {
+   "theta_deg": -2.8547306670857258,
+   "um_per_pl_px": 0.5278763306207358,
+   "x0_um": 0.16660536945003784,
+   "y0_um": -0.9940921294871211,
+   "psf_sigma_um": 0.8184041731976761,
+   "R2_channel_plus_plane": 0.5208067765397266
+  },
+  "amplitude": {
+   "theta_deg": -1.7100637515262744,
+   "um_per_pl_px": 0.5088955947261815,
+   "x0_um": -1.733353665055319,
+   "y0_um": -0.7803141166204379,
+   "psf_sigma_um": 1.3005532836701912,
+   "R2_channel_plus_plane": 0.4645502171616658
+  }
+ },
+ "accuracy_statement": "Registration accuracy is known only from this intensity-based fit (R2 of PL vs PSF-blurred topography + linear plane). There are no fiducials and no independent residual. The PL->AFM transform and PSF width were fitted on ALL PL pixels, including the cross-validation test stripes.",
+ "source": "results/results.json -> registration"
+}
